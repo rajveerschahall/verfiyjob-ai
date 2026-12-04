@@ -1,0 +1,26 @@
+{
+  "name": "virtual-job-fair-ai-platform",
+  "version": "3.0.0",
+  "description": "Virtual Job Fair Platform with Python AI/NLP Resume Parser, MongoDB/Mongoose, JWT RBAC, and Student/Recruiter/Admin Dashboards.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.60.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
+    "mammoth": "^1.8.0",
+    "mongodb-memory-server": "^11.4.0",
+    "mongoose": "^9.3.3",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1"
+  }
+}

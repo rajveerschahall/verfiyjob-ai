@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Job Fair Platform with AI Resume Parser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#appMain">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand-link" href="#home" data-route="home">
+        <span class="brand-mark" aria-hidden="true">VJF</span>
+        <span>
+          <strong class="brand-title">HireSphere AI</strong>
+          <span class="brand-sub">Virtual Job Fair</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-toggle"
+          type="button"
+          id="menuToggleBtn"
+          popovertarget="primaryMenu"
+          popovertargetaction="toggle"
+          aria-controls="primaryMenu"
+        >
+          Menu
+        </button>
+
+        <ul id="primaryMenu" class="nav-list" popover="auto">
+          <li><a href="#home" data-route="home" aria-current="page">Home</a></li>
+          <li><a href="#jobs" data-route="jobs">Search Jobs</a></li>
+          <li><a href="#companies" data-route="companies">Browse Companies</a></li>
+          <li><a href="#fairs" data-route="fairs">Virtual Job Fairs</a></li>
+          <li id="navDashboardItem" hidden><a href="#dashboard" data-route="dashboard" id="navDashboardLink">Dashboard</a></li>
+          <li><a href="#contact" data-route="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="auth-actions" id="authActions">
+        <button type="button" class="btn btn-ghost" id="openLoginBtn">Login</button>
+        <button type="button" class="btn btn-primary" id="openRegisterBtn">Register</button>
+      </div>
+
+      <div class="user-actions" id="userActions" hidden>
+        <button type="button" class="btn btn-ghost notif-btn" id="notifNavBtn" title="Notifications">
+          Alerts <span class="count-badge" id="notifBadge">0</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="goDashboardBtn">Dashboard</button>
+        <button type="button" class="btn btn-ghost" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="page-view">
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-pill">AI-Powered Career Expo &amp; Recruitment</span>
+            <h1>Virtual Job Fair Platform with <span class="text-gradient">AI Resume Parser</span></h1>
+            <p class="hero-lead">
+              Upload your PDF or DOCX resume for instant Python NLP analysis, transparent scoring, and personalized job matching. Connect live with verified recruiters in virtual fair booths.
+            </p>
+
+            <search class="hero-search-box">
+              <form id="heroSearchForm" class="hero-search-form">
+                <label class="visually-hidden" for="heroQuery">Search jobs by title or skill</label>
+                <input type="search" id="heroQuery" name="q" placeholder="Search role, skill, or company (e.g. React, Python, Intern)">
+                <label class="visually-hidden" for="heroLocation">Filter by city or remote</label>
+                <input type="text" id="heroLocation" name="location" placeholder="Location (e.g. Bengaluru, Remote)">
+                <button type="submit" class="btn btn-primary">Search Jobs</button>
+              </form>
+            </search>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary btn-lg" id="heroBrowseJobsBtn">Explore Open Jobs</button>
+              <button type="button" class="btn btn-outline btn-lg" id="heroBrowseCompaniesBtn">Browse Companies</button>
+              <button type="button" class="btn btn-ghost btn-lg" id="heroFairBtn">Upcoming Job Fairs</button>
+            </div>
+          </div>
+
+          <div class="hero-showcase card">
+            <div class="showcase-head">
+              <span class="status-dot live"></span>
+              <strong>AI Resume Analyzer Preview</strong>
+              <span class="pill pill-teal">Python NLP</span>
+            </div>
+            <div class="showcase-score-row">
+              <div class="score-ring-static">88<span>/100</span></div>
+              <div>
+                <h4>Transparent Resume Scoring</h4>
+                <p class="muted">Evaluates contact details, education, technical &amp; soft skills, quantified experience, and structure — without inventing missing info.</p>
+              </div>
+            </div>
+            <div class="showcase-bars">
+              <div class="mini-bar"><span>Skill Match (React, Node, SQL)</span><strong>92%</strong></div>
+              <div class="mini-bar"><span>NLP Profile Alignment</span><strong>High Fit</strong></div>
+              <div class="mini-bar"><span>Virtual Fair Booth Interview</span><strong>Booked</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-band">
+        <div class="container stats-grid" id="homeStatsGrid">
+          <div class="stat-tile"><strong id="statStudents">0</strong><span>Registered Students</span></div>
+          <div class="stat-tile"><strong id="statCompanies">0</strong><span>Verified Companies</span></div>
+          <div class="stat-tile"><strong id="statJobs">0</strong><span>Active Vacancies</span></div>
+          <div class="stat-tile"><strong id="statApplications">0</strong><span>Applications Submitted</span></div>
+        </div>
+      </section>
+
+      <section class="section-block container">
+        <div class="section-header">
+          <div>
+            <h2>Upcoming &amp; Live Virtual Job Fairs</h2>
+            <p class="muted">Register for live employer expos, attend keynotes, and book 1-on-1 booth interviews.</p>
+          </div>
+          <button type="button" class="btn btn-outline" data-route-btn="fairs">View All Fairs</button>
+        </div>
+        <div class="cards-grid cols-2" id="homeFairsGrid"></div>
+      </section>
+
+      <section class="section-block section-tinted">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Featured Jobs &amp; Internships</h2>
+              <p class="muted">Curated opportunities from verified engineering, product, and data teams.</p>
+            </div>
+            <button type="button" class="btn btn-outline" data-route-btn="jobs">Search All Jobs</button>
+          </div>
+          <div class="cards-grid cols-3" id="homeFeaturedJobs"></div>
+        </div>
+      </section>
+
+      <section class="section-block container">
+        <div class="section-header">
+          <div>
+            <h2>Top Hiring Companies</h2>
+            <p class="muted">Explore verified company profiles, tech stacks, and open positions.</p>
+          </div>
+          <button type="button" class="btn btn-outline" data-route-btn="companies">All Companies</button>
+        </div>
+        <div class="cards-grid cols-3" id="homeCompaniesGrid"></div>
+      </section>
+
+      <section class="section-block section-tinted">
+        <div class="container">
+          <div class="section-header center-text">
+            <h2>How It Works</h2>
+            <p class="muted">From resume upload to live virtual fair interview in three streamlined steps.</p>
+          </div>
+          <div class="cards-grid cols-3">
+            <article class="card step-card">
+              <div class="step-num">01</div>
+              <h3>Upload PDF or DOCX Resume</h3>
+              <p class="muted">Our Python NLP engine reads your real resume without inventing data, scores it out of 100, and suggests concrete improvements.</p>
+            </article>
+            <article class="card step-card">
+              <div class="step-num">02</div>
+              <h3>Get AI Job Match Explanations</h3>
+              <p class="muted">TF-IDF semantic matching and skill overlap highlight why each role or internship fits you and which skills to add next.</p>
+            </article>
+            <article class="card step-card">
+              <div class="step-num">03</div>
+              <h3>Meet Recruiters in Virtual Booths</h3>
+              <p class="muted">Register for upcoming virtual fairs, visit company booths, book interview slots, and join online meeting rooms directly.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block container">
+        <div class="section-header center-text">
+          <h2>Success Stories &amp; Testimonials</h2>
+          <p class="muted">Trusted by graduating students, startup recruiters, and university placement cells.</p>
+        </div>
+        <div class="cards-grid cols-3">
+          <blockquote class="card quote-card">
+            <p>"The AI parser highlighted missing quantified metrics in my resume. Raising my score from 64 to 86 helped me land two fair interviews in one week."</p>
+            <footer><strong>Aarav Sharma</strong> · B.Tech CS '26, Placed Intern</footer>
+          </blockquote>
+          <blockquote class="card quote-card">
+            <p>"Skill-based candidate search and instant AI match explanations cut our initial resume screening effort by more than half during our hiring drive."</p>
+            <footer><strong>Rohan Mehta</strong> · VP Engineering, Nimbus Cloud</footer>
+          </blockquote>
+          <blockquote class="card quote-card">
+            <p>"Having verified company booths, interview scheduling, and transparent applicant tracking in one platform made our campus fair seamless."</p>
+            <footer><strong>Ananya Verma</strong> · Talent Lead, Pixel Pulse</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="section-block section-tinted" id="homeContactAnchor">
+        <div class="container contact-grid">
+          <div>
+            <h2>Contact &amp; Support</h2>
+            <p class="muted">Questions about hosting a virtual job fair, verifying your company, or student onboarding? Send us a message.</p>
+            <ul class="contact-list">
+              <li><strong>Support Email:</strong> support@hiresphere-jobfair.example</li>
+              <li><strong>Demo Credentials:</strong> Click <em>Login</em> to test Student, Recruiter, or Admin dashboards instantly.</li>
+              <li><strong>AI Stack:</strong> Python NLP (`pypdf`, `python-docx`, TF-IDF) + MongoDB + Express.</li>
+            </ul>
+          </div>
+          <form id="contactForm" class="card form-card">
+            <h3>Send a Message</h3>
+            <div class="field">
+              <label for="contactName">Your Name</label>
+              <input type="text" id="contactName" name="name" required minlength="2" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" name="email" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="contactSubject">Subject</label>
+              <input type="text" id="contactSubject" name="subject" required minlength="3">
+            </div>
+            <div class="field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="3" required minlength="10"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <!-- JOBS PORTAL VIEW -->
+    <section id="view-jobs" class="page-view container section-block" hidden>
+      <div class="section-header">
+        <div>
+          <h1>Jobs &amp; Internships Portal</h1>
+          <p class="muted">Filter by location, work mode, job type, experience level, salary, and skills.</p>
+        </div>
+        <span class="pill pill-neutral" id="jobsResultCount">0 roles</span>
+      </div>
+
+      <search class="card filter-panel">
+        <form id="jobsFilterForm" class="filter-grid">
+          <div class="field">
+            <label for="filterQ">Keyword or Title</label>
+            <input type="search" id="filterQ" placeholder="e.g. Backend, Intern, ML">
+          </div>
+          <div class="field">
+            <label for="filterLocation">Location</label>
+            <input type="text" id="filterLocation" placeholder="e.g. Bengaluru, Remote, Pune">
+          </div>
+          <div class="field">
+            <label for="filterWorkMode">Work Mode</label>
+            <select id="filterWorkMode">
+              <option value="all">All Work Modes</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="On-site">On-site</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterJobType">Job Type</label>
+            <select id="filterJobType">
+              <option value="all">All Job Types</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Internship">Internship</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterExpLevel">Experience Level</label>
+            <select id="filterExpLevel">
+              <option value="all">All Levels</option>
+              <option value="Internship">Internship</option>
+              <option value="Entry-level">Entry-level</option>
+              <option value="Mid-level">Mid-level</option>
+              <option value="Senior">Senior</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterSalary">Min Annual Package (INR)</label>
+            <select id="filterSalary">
+              <option value="0">Any Salary</option>
+              <option value="300000">₹3L+</option>
+              <option value="600000">₹6L+</option>
+              <option value="1200000">₹12L+</option>
+              <option value="2000000">₹20L+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterSkills">Skills (comma-separated)</label>
+            <input type="text" id="filterSkills" placeholder="e.g. react, python, sql">
+          </div>
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">Apply Filters</button>
+            <button type="button" class="btn btn-ghost" id="resetJobFiltersBtn">Reset</button>
+          </div>
+        </form>
+      </search>
+
+      <div class="cards-grid cols-3" id="jobsPortalGrid"></div>
+    </section>
+
+    <!-- COMPANIES VIEW -->
+    <section id="view-companies" class="page-view container section-block" hidden>
+      <div class="section-header">
+        <div>
+          <h1>Participating Companies</h1>
+          <p class="muted">Explore verified employers, their missions, and active job openings.</p>
+        </div>
+      </div>
+      <div class="cards-grid cols-3" id="companiesListGrid"></div>
+    </section>
+
+    <!-- VIRTUAL JOB FAIRS VIEW -->
+    <section id="view-fairs" class="page-view container section-block" hidden>
+      <div class="section-header">
+        <div>
+          <h1>Virtual Job Fairs</h1>
+          <p class="muted">Register for upcoming career expos, explore virtual company booths, view schedules, and book interviews.</p>
+        </div>
+      </div>
+      <div class="cards-grid cols-2" id="fairsListGrid"></div>
+      <div id="fairDetailWorkspace" class="fair-workspace" hidden></div>
+    </section>
+
+    <!-- ROLE DASHBOARD VIEW -->
+    <section id="view-dashboard" class="page-view container section-block" hidden>
+      <div id="dashboardRoot"></div>
+    </section>
+
+    <!-- CONTACT VIEW -->
+    <section id="view-contact" class="page-view container section-block" hidden>
+      <div class="contact-grid">
+        <div>
+          <h1>Contact HireSphere AI</h1>
+          <p class="muted">Reach out for technical support, employer verification, or university job fair partnerships.</p>
+          <div class="card" style="margin-block-start:16px">
+            <h3>Demo Accounts (Password Pre-filled in Login Modal)</h3>
+            <ul class="contact-list">
+              <li><strong>Student:</strong> student@jobfair.demo / Student@123</li>
+              <li><strong>Recruiter (Nimbus Cloud):</strong> recruiter@nimbus.demo / Recruiter@123</li>
+              <li><strong>Admin:</strong> admin@jobfair.demo / Admin@123</li>
+            </ul>
+          </div>
+        </div>
+        <form id="contactViewForm" class="card form-card">
+          <h3>Submit Inquiry</h3>
+          <div class="field">
+            <label for="cvName">Name</label>
+            <input type="text" id="cvName" required minlength="2" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="cvEmail">Email</label>
+            <input type="email" id="cvEmail" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="cvSubject">Subject</label>
+            <input type="text" id="cvSubject" required minlength="3">
+          </div>
+          <div class="field">
+            <label for="cvMessage">Message</label>
+            <textarea id="cvMessage" rows="4" required minlength="10"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Submit Inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>HireSphere AI — Virtual Job Fair Platform</strong>
+        <p class="muted">AI Resume Parsing, Semantic Job Matching, and Virtual Recruitment Expos.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#jobs" data-route="jobs">Search Jobs</a>
+        <a href="#companies" data-route="companies">Companies</a>
+        <a href="#fairs" data-route="fairs">Virtual Fairs</a>
+        <a href="#contact" data-route="contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL DIALOGS -->
+  <dialog id="authDialog" closedby="any" aria-labelledby="authDialogTitle">
+    <div class="dlg-shell">
+      <header class="dlg-head">
+        <h1 id="authDialogTitle">Sign In</h1>
+        <button type="button" class="icon-close" data-close-dialog="authDialog" aria-label="Close modal">&times;</button>
+      </header>
+      <div id="authDialogBanner" class="dlg-banner" hidden></div>
+      <div class="dlg-body" id="authDialogBody"></div>
+    </div>
+  </dialog>
+
+  <dialog id="detailDialog" closedby="any" aria-labelledby="detailDialogTitle">
+    <div class="dlg-shell">
+      <header class="dlg-head">
+        <h1 id="detailDialogTitle">Details</h1>
+        <button type="button" class="icon-close" data-close-dialog="detailDialog" aria-label="Close modal">&times;</button>
+      </header>
+      <div id="detailDialogBanner" class="dlg-banner" hidden></div>
+      <div class="dlg-body" id="detailDialogBody"></div>
+    </div>
+  </dialog>
+
+  <p class="visually-hidden" id="srContext">Screen reader announcements</p>
+  <div id="srAnnouncer" class="visually-hidden" aria-live="polite"></div>
+  <div class="toast-region" id="toastRegion" role="region" aria-label="Notifications"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

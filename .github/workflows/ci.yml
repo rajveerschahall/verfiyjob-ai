@@ -1,0 +1,45 @@
+name: CI - Virtual Job Fair Platform
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Create Python virtual environment and install NLP dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+
+      - name: Verify Python AI resume analyzer syntax
+        run: .venv/bin/python -m py_compile ai/resume_analyzer.py
+
+      - name: Run full-stack integration tests
+        env:
+          NODE_ENV: test
+          JWT_SECRET: ci-test-secret-key
+        run: npm test
